@@ -15,39 +15,33 @@ function mostraPalavrasChave() {
     const campoResultado = document.querySelector('#resultado-palavrachave');
     const palavrasChave = processaTexto(texto);
 
-    // Exibe na tela as palavras filtradas mais frequentes separadas por vírgula
+    // Exibe na tela as 10 palavras mais frequentes separadas por vírgula
     campoResultado.textContent = palavrasChave.join(', ');
 }
 
 function processaTexto(texto) {
     let palavras = texto.split(/\P{L}+/u).filter(Boolean);
-    
-    // Lista específica de palavras-chave permitidas no filtro
-    const listaPalavrasChave = ['JavaScript', 'Start', 'código', 'projeto', 'tecnologia'];
-    
-    // Filtra apenas as palavras do texto que estão na lista usando .includes()
-    const palavrasFiltradas = filtraPalavrasChave(palavras, listaPalavrasChave);
 
-    const frequencias = contaFrequencias(palavrasFiltradas);
+    // Conta quantas palavras ruins existem no texto antes de removê-las
+    const totalRuins = contaPalavrasRuinsRemovidas(palavras);
+    console.log("Total de palavras ruins removidas:", totalRuins);
+
+    // Padroniza todas as palavras para minúsculas
+    for (let i in palavras) {
+        palavras[i] = palavras[i].toLowerCase();
+    }
+
+    // Remove palavras curtas (<= 2 letras) e palavras irrelevantes
+    palavras = tiraPalavrasRuins(palavras);
+
+    const frequencias = contaFrequencias(palavras);
     let ordenadas = Object.keys(frequencias).sort(ordenaPalavra);
 
     function ordenaPalavra(p1, p2) {
         return frequencias[p2] - frequencias[p1];
     }
 
-    console.log("Palavras filtradas e ordenadas:", ordenadas);
     return ordenadas.slice(0, 10);
-}
-
-// Nova função que verifica quais palavras do texto estão na lista usando .includes()
-function filtraPalavrasChave(palavras, listaPermitida) {
-    let resultado = [];
-    for (let palavra of palavras) {
-        if (listaPermitida.includes(palavra)) {
-            resultado.push(palavra);
-        }
-    }
-    return resultado;
 }
 
 function contaFrequencias(palavras) {
@@ -61,4 +55,30 @@ function contaFrequencias(palavras) {
         }
     }
     return frequencias;
+}
+
+function tiraPalavrasRuins(palavras) {
+    const PALAVRAS_RUINS = new Set(["para", "uma", "nós"]);
+    const palavrasBoas = [];
+    for (let palavra of palavras) {
+        if (!PALAVRAS_RUINS.has(palavra) && palavra.length > 2) {
+            palavrasBoas.push(palavra);
+        }
+    }
+    return palavrasBoas;
+}
+
+// Função do desafio: converte para minúsculas e conta quantas palavras estão na lista de palavras ruins
+function contaPalavrasRuinsRemovidas(palavras) {
+    const PALAVRAS_RUINS = new Set(["para", "uma", "nós"]);
+    let contador = 0;
+
+    for (let palavra of palavras) {
+        const palavraMinuscula = palavra.toLowerCase();
+        if (PALAVRAS_RUINS.has(palavraMinuscula)) {
+            contador++;
+        }
+    }
+
+    return contador;
 }
