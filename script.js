@@ -15,15 +15,25 @@ function mostraPalavrasChave() {
     const campoResultado = document.querySelector('#resultado-palavrachave');
     const palavrasChave = processaTexto(texto);
 
-    // Exibe na tela separado por vírgula e espaço
+    // Exibe na tela as 10 palavras mais frequentes separadas por vírgula
     campoResultado.textContent = palavrasChave.join(', ');
 }
 
 function processaTexto(texto) {
-    // Separa as palavras removendo pontuações, números e espaços vazios
     let palavras = texto.split(/\P{L}+/u).filter(Boolean);
     
-    // Conta quantas vezes cada palavra aparece no texto
+    const frequencias = contaFrequencias(palavras);
+    let ordenadas = Object.keys(frequencias).sort(ordenaPalavra);
+
+    function ordenaPalavra(p1, p2) {
+        return frequencias[p2] - frequencias[p1];
+    }
+
+    console.log(ordenadas);
+    return ordenadas.slice(0, 10);
+}
+
+function contaFrequencias(palavras) {
     let frequencias = {};
     for (let i of palavras) {
         frequencias[i] = 0;
@@ -33,11 +43,5 @@ function processaTexto(texto) {
             }
         }
     }
-    
-    // Exibe a contagem completa no console (F12)
-    console.log(frequencias);
-    
-    // Mantém o retorno sem palavras duplicadas para exibir na tela
-    const palavrasUnicas = new Set(palavras);
-    return [...palavrasUnicas];
+    return frequencias;
 }
