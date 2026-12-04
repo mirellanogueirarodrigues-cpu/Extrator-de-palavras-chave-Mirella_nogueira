@@ -20,10 +20,10 @@ function mostraPalavrasChave() {
 }
 
 function processaTexto(texto) {
-    // Quebra o texto usando regex Unicode (remove pontuações e espaços extras, mantendo acentos)
-    let palavras = texto.split(/\P{L}+/u);
+    // O \P{L}+ já remove números, espaços e pontuações, deixando só letras.
+    // O .filter(Boolean) limpa eventuais espaços vazios caso o texto termine com número (ex: "456")
+    let palavras = texto.split(/\P{L}+/u).filter(Boolean);
     
-    // Remove as palavras repetidas usando o Set e devolve em formato de array
     const palavrasUnicas = new Set(palavras);
     return [...palavrasUnicas];
 }
