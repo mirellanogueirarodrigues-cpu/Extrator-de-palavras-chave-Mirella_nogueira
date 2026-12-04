@@ -20,10 +20,24 @@ function mostraPalavrasChave() {
 }
 
 function processaTexto(texto) {
-    // O \P{L}+ já remove números, espaços e pontuações, deixando só letras.
-    // O .filter(Boolean) limpa eventuais espaços vazios caso o texto termine com número (ex: "456")
+    // Separa as palavras removendo pontuações, números e espaços vazios
     let palavras = texto.split(/\P{L}+/u).filter(Boolean);
     
+    // Conta quantas vezes cada palavra aparece no texto
+    let frequencias = {};
+    for (let i of palavras) {
+        frequencias[i] = 0;
+        for (let j of palavras) {
+            if (i == j) {
+                frequencias[i]++;
+            }
+        }
+    }
+    
+    // Exibe a contagem completa no console (F12)
+    console.log(frequencias);
+    
+    // Mantém o retorno sem palavras duplicadas para exibir na tela
     const palavrasUnicas = new Set(palavras);
     return [...palavrasUnicas];
 }
