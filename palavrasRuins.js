@@ -1,4 +1,4 @@
-const PALAVRAS_RUINS = new Set([
+export const PALAVRAS_RUINS = new Set([
     "que",
     "para",
     "com",
@@ -101,7 +101,6 @@ const PALAVRAS_RUINS = new Set([
     "e",
     "ou",
     "onde",
-    "aquilo",
     "embora",
     "apesar",
     "porque",
@@ -120,5 +119,9 @@ const PALAVRAS_RUINS = new Set([
     "desde",
     "uma vez",
     "segundo",
-    "junto"
+    "junto",
+    "pois",
+    "cada",
+    "algo",
+    "poderia"
 ]);

@@ -63,4 +63,99 @@ function processaTexto(texto) {
 
     return {
         maisFrequentes: maisFrequentes.slice(0, 10),
-        menosFrequentes: menosFrequ
+        menosFrequentes: menosFrequentes.slice(0, 10)
+    };
+}
+
+// ETAPA 1: Função que agrupa variações de palavras parecidas
+function unePalavrasParecidas(palavras) {
+    const mapaBase = {
+        "aluna": "aluno",
+        "alunos": "aluno",
+        "alunas": "aluno",
+        "amiga": "amigo",
+        "amigos": "amigo",
+        "amigas": "amigo",
+        "colegas": "colega",
+        "projetos": "projeto",
+        "atividades": "atividade",
+        "dados": "dado",
+        "amostras": "amostra",
+        "impactos": "impacto"
+    };
+
+    const palavrasUnificadas = [];
+
+    for (let palavra of palavras) {
+        if (mapaBase[palavra]) {
+            palavrasUnificadas.push(mapaBase[palavra]);
+        } else {
+            palavrasUnificadas.push(palavra);
+        }
+    }
+
+    return palavrasUnificadas;
+}
+
+function contaCategorias(texto) {
+    const verbos = new Set(["aprender", "aprendemos", "estudar", "colaborar", "colaborei", "coletamos", "analisamos", "desenvolvemos"]);
+    const substantivos = new Set(["amigos", "colega", "projeto", "ciências", "água", "rio", "amizade", "grupo", "equipe", "dados"]);
+    const adjetivos = new Set(["incrível", "forte", "local", "boas", "novo", "importante", "legal"]);
+
+    let palavras = texto.split(/\P{L}+/u).filter(Boolean);
+    let contadores = {
+        verbos: 0,
+        substantivos: 0,
+        adjetivos: 0
+    };
+
+    for (let palavra of palavras) {
+        const palavraMinuscula = palavra.toLowerCase();
+
+        if (verbos.has(palavraMinuscula)) {
+            contadores.verbos++;
+        } else if (substantivos.has(palavraMinuscula)) {
+            contadores.substantivos++;
+        } else if (adjetivos.has(palavraMinuscula)) {
+            contadores.adjetivos++;
+        }
+    }
+
+    return contadores;
+}
+
+function contaFrequencias(palavras) {
+    let frequencias = {};
+    for (let i of palavras) {
+        frequencias[i] = 0;
+        for (let j of palavras) {
+            if (i == j) {
+                frequencias[i]++;
+            }
+        }
+    }
+    return frequencias;
+}
+
+function tiraPalavrasRuins(palavras) {
+    const palavrasBoas = [];
+    for (let palavra of palavras) {
+        if (!PALAVRAS_RUINS.has(palavra) && palavra.length > 2) {
+            palavrasBoas.push(palavra);
+        }
+    }
+    return palavrasBoas;
+}
+
+function contaPalavrasRuinsRemovidas(palavras) {
+    let contador = 0;
+
+    for (let palavra of palavras) {
+        const palavraMinuscula = palavra.toLowerCase();
+        if (PALAVRAS_RUINS.has(palavraMinuscula)) {
+            contador++;
+        }
+    }
+
+    return contador;
+}
