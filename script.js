@@ -16,9 +16,10 @@ function mostraPalavrasChave() {
     const texto = document.querySelector('#entrada-de-texto').value;
     const campoResultado = document.querySelector('#resultado-palavrachave');
     const palavrasChave = processaTexto(texto);
+    const contagemCategorias = contaCategorias(texto);
 
-    // Exibe na tela as 10 palavras mais frequentes separadas por vírgula
-    campoResultado.textContent = palavrasChave.join(", ");
+    // Exibe na tela as palavras-chave e a contagem por categoria
+    campoResultado.textContent = `${palavrasChave.join(", ")} | *Número de verbos: ${contagemCategorias.verbos}; *Número de substantivos: ${contagemCategorias.substantivos}; *Número de adjetivos: ${contagemCategorias.adjetivos}.`;
 }
 
 function processaTexto(texto) {
@@ -45,6 +46,34 @@ function processaTexto(texto) {
 
     console.log(ordenadas);
     return ordenadas.slice(0, 10);
+}
+
+// Nova função do desafio: separa e conta verbos, substantivos e adjetivos
+function contaCategorias(texto) {
+    const verbos = new Set(["aprender", "aprendemos", "estudar", "colaborar", "colaborei", "coletamos", "analisamos", "desenvolvemos"]);
+    const substantivos = new Set(["amigos", "colega", "projeto", "ciências", "água", "rio", "amizade", "grupo", "equipe", "dados"]);
+    const adjetivos = new Set(["incrível", "forte", "local", "boas", "novo", "importante", "legal"]);
+
+    let palavras = texto.split(/\P{L}+/u).filter(Boolean);
+    let contadores = {
+        verbos: 0,
+        substantivos: 0,
+        adjetivos: 0
+    };
+
+    for (let palavra of palavras) {
+        const palavraMinuscula = palavra.toLowerCase();
+
+        if (verbos.has(palavraMinuscula)) {
+            contadores.verbos++;
+        } else if (substantivos.has(palavraMinuscula)) {
+            contadores.substantivos++;
+        } else if (adjetivos.has(palavraMinuscula)) {
+            contadores.adjetivos++;
+        }
+    }
+
+    return contadores;
 }
 
 function contaFrequencias(palavras) {
