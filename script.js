@@ -10,14 +10,20 @@ function mostraPalavrasChave() {
     botaoMostraPalavras.style.padding = '1.8rem 3rem';
     botaoMostraPalavras.style.borderRadius = '2rem';
 
-    // Coleta o texto e separa as palavras
+    // Coleta o texto e processa as palavras-chave
     const texto = document.querySelector('#entrada-de-texto').value;
     const campoResultado = document.querySelector('#resultado-palavrachave');
-    const palavras = texto.split(" ");
+    const palavrasChave = processaTexto(texto);
+
+    // Exibe na tela separado por vírgula e espaço
+    campoResultado.textContent = palavrasChave.join(', ');
+}
+
+function processaTexto(texto) {
+    // Quebra o texto usando regex Unicode (remove pontuações e espaços extras, mantendo acentos)
+    let palavras = texto.split(/\P{L}+/u);
     
-    // Remove as palavras repetidas usando o Set
-    const palavrasDuplicadas = new Set(palavras);
-    
-    // Converte o Set de volta para array ([...]) para poder usar o .join(', ')
-    campoResultado.textContent = [...palavrasDuplicadas].join(', ');
+    // Remove as palavras repetidas usando o Set e devolve em formato de array
+    const palavrasUnicas = new Set(palavras);
+    return [...palavrasUnicas];
 }
