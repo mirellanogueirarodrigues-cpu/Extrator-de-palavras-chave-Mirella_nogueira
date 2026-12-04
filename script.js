@@ -15,22 +15,39 @@ function mostraPalavrasChave() {
     const campoResultado = document.querySelector('#resultado-palavrachave');
     const palavrasChave = processaTexto(texto);
 
-    // Exibe na tela as 10 palavras mais frequentes separadas por vírgula
+    // Exibe na tela as palavras filtradas mais frequentes separadas por vírgula
     campoResultado.textContent = palavrasChave.join(', ');
 }
 
 function processaTexto(texto) {
     let palavras = texto.split(/\P{L}+/u).filter(Boolean);
     
-    const frequencias = contaFrequencias(palavras);
+    // Lista específica de palavras-chave permitidas no filtro
+    const listaPalavrasChave = ['JavaScript', 'Start', 'código', 'projeto', 'tecnologia'];
+    
+    // Filtra apenas as palavras do texto que estão na lista usando .includes()
+    const palavrasFiltradas = filtraPalavrasChave(palavras, listaPalavrasChave);
+
+    const frequencias = contaFrequencias(palavrasFiltradas);
     let ordenadas = Object.keys(frequencias).sort(ordenaPalavra);
 
     function ordenaPalavra(p1, p2) {
         return frequencias[p2] - frequencias[p1];
     }
 
-    console.log(ordenadas);
+    console.log("Palavras filtradas e ordenadas:", ordenadas);
     return ordenadas.slice(0, 10);
+}
+
+// Nova função que verifica quais palavras do texto estão na lista usando .includes()
+function filtraPalavrasChave(palavras, listaPermitida) {
+    let resultado = [];
+    for (let palavra of palavras) {
+        if (listaPermitida.includes(palavra)) {
+            resultado.push(palavra);
+        }
+    }
+    return resultado;
 }
 
 function contaFrequencias(palavras) {
